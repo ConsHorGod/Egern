@@ -435,7 +435,7 @@ widgets:
     TYPE: d
 modules:
 - name: EgernGo配置更新
-    url: https://example.com/adblock.yaml
+    url: https://raw.githubusercontent.com/ConsHorGod/Egern/refs/heads/main/EgernGo.yaml
     enabled: true
     update_interval: 86400
 - url: https://raw.githubusercontent.com/Tiomehsh/egern/main/widget/sub-widget.yaml
