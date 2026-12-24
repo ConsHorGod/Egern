@@ -437,7 +437,7 @@ modules:
 - name: EgernGo配置更新
   url: https://raw.githubusercontent.com/ConsHorGod/Egern/refs/heads/main/EgernGo.yaml
   enabled: true
-  update_interval: 3600
+  update_interval: 7200
 - url: https://raw.githubusercontent.com/Tiomehsh/egern/main/widget/sub-widget.yaml
   enabled: true
 - url: https://raw.githubusercontent.com/a13609y/egern-modules-hub/main/rules/general-enhanced/general-enhanced.yaml
