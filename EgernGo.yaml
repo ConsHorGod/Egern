@@ -1,3 +1,6 @@
+auto_update:
+  url: https://raw.githubusercontent.com/ConsHorGod/Egern/refs/heads/main/EgernGo.yaml
+  interval: 86400
 ipv6: true
 vif_only: false
 close_connections_on_policy_change: false
