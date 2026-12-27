@@ -2,14 +2,14 @@ auto_update:
   url: https://raw.githubusercontent.com/ConsHorGod/Egern/refs/heads/main/EgernGo.yaml
   interval: 86400
 ipv6: true
-vif_only: true
-close_connections_on_policy_change: true
+vif_only: false
+close_connections_on_policy_change: false
 hide_vpn_icon: false
 hijack_dns:
 - '*:53'
 geoip_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
 asn_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
-proxy_latency_test_url: https://www.gstatic.com/generate_204
+proxy_latency_test_url: http://www.gstatic.com/generate_204
 direct_latency_test_url: http://mirrors.aliyun.com/generate_204
 compat_route: false
 include_all_networks: true
@@ -32,7 +32,7 @@ dns:
     - system
     SSID轉發:
     - system
-    國外加密:
+    International:
     - https://cloudflare-dns.com/dns-query
     - https://dns.google/dns-query
     騰訊/阿里:
@@ -40,7 +40,7 @@ dns:
     - https://dns.alidns.com/dns-query
     騰訊:
     - https://doh.pub/dns-query
-    阿里巴巴:
+    阿里:
     - https://dns.alidns.com/dns-query
   forward:
   - domain:
@@ -60,7 +60,6 @@ dns:
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_DIRECT.list
       value: 騰訊/阿里
-      disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/ByteDance/ByteDance.list
       value: 抖音公共DNS
@@ -68,46 +67,38 @@ dns:
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/WeChat/WeChat.list
       value: 騰訊
-      disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Tencent/Tencent_All.list
       value: 騰訊
-      disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/AliPay/AliPay.list
-      value: 阿里巴巴
-      disabled: false
+      value: 阿里
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Alibaba/Alibaba_All.list
-      value: 阿里巴巴
-      disabled: false
+      value: 阿里
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/a13609y/egern-modules-hub/refs/heads/main/rules/china/china.yaml
       value: 騰訊/阿里
       disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/a13609y/egern-modules-hub/main/rulesets/foreign-domains/foreign-domains.yaml
-      value: 國外加密
+      value: International
       disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/China_ASN.list
       value: 騰訊/阿里
-      disabled: false
   - domain_suffix:
       match: cn
       value: 騰訊/阿里
-      disabled: false
   - domain_wildcard:
       match: '*-cn.*'
       value: 騰訊/阿里
-      disabled: false
   - domain_wildcard:
       match: '*_cn.*'
       value: 騰訊/阿里
-      disabled: false
   - domain_wildcard:
       match: '*'
-      value: 國外加密
+      value: International
   proxy_nameservers:
   - 騰訊/阿里
 bypass_tunnel_proxy:
@@ -150,21 +141,20 @@ real_ip_domains:
 - '*.weixin.qq.com'
 - '*.tenpay.com'
 policy_groups:
-- fallback:
+- select:
     name: 國際互聯
     policies:
     - №.１_主機場(HK)
-    - №.２_主機場(HK)
-    - 副機場(HK)
     - №.１_主機場(JP)
+    - №.２_主機場(HK)
     - №.２_主機場(JP)
+    - 副機場(HK)
     - 副機場(JP)
     - 急救機場
     - 其它機場(HK)
     - 其它節點
     - DIRECT
     flatten: false
-    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
     hidden: false
 - fallback:
@@ -173,7 +163,6 @@ policy_groups:
     - 國際互聯
     - DIRECT
     flatten: false
-    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png
     hidden: false
 - select:
@@ -184,7 +173,7 @@ policy_groups:
     flatten: false
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Puzzle.png
     hidden: false
-- fallback:
+- select:
     name: 飛機電報
     policies:
     - №.１_主機場(HK)
@@ -192,64 +181,62 @@ policy_groups:
     - 副機場(HK)
     - 其它機場(HK)
     flatten: false
-    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram_X.png
     hidden: false
-- fallback:
+- select:
     name: 國際抖音
     policies:
     - №.１_主機場(JP)
-    - №.２_主機場(JP)
-    - 副機場(JP)
     - №.１_主機場(US)
+    - №.２_主機場(JP)
     - №.２_主機場(US)
+    - 副機場(JP)
     - 副機場(US)
     flatten: false
-    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/TikTok.png
     hidden: false
-- fallback:
+- select:
     name: 人工智能
     policies:
     - №.１_主機場(JP)
-    - №.２_主機場(JP)
-    - 副機場(JP)
     - №.１_主機場(US)
+    - №.２_主機場(JP)
     - №.２_主機場(US)
+    - 副機場(JP)
     - 副機場(US)
     flatten: false
-    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bot.png
     hidden: false
 - smart:
     name: №.１_主機場(HK)
-    policies:
-    - №.１_主機場
+    policies: []
     flatten: true
     filter: 香港
+    urls:
+    - http://cdn2.xmrth.one/s/9dkc7icn1whs-1fce5ba3?list=egern
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
 - smart:
     name: №.２_主機場(HK)
-    policies:
-    - №.２_主機場
-    flatten: true
-    filter: 香港
+    policies: []
+    flatten: false
+    urls:
+    - https://cdn2.xmrth.one/x/r16m08mn72rm-e54302f3?list=egern&neo=0
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
 - smart:
     name: 副機場(HK)
-    policies:
-    - 副機場
-    flatten: true
+    policies: []
+    flatten: false
     filter: 香港
+    urls:
+    - https://7777699.xyz/api/v1/owo?OwO=0383ff2f085b21af3985fa80fd340bdd
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
 - smart:
     name: №.１_主機場(JP)
-    policies:
-    - №.１_主機場
-    flatten: true
+    policies: []
+    flatten: false
     filter: 日本
     urls:
     - http://cdn2.xmrth.one/s/9dkc7icn1whs-1fce5ba3?list=egern
@@ -257,42 +244,47 @@ policy_groups:
     hidden: true
 - smart:
     name: №.２_主機場(JP)
-    policies:
-    - №.２_主機場
-    flatten: true
+    policies: []
+    flatten: false
     filter: 日本
+    urls:
+    - https://cdn2.xmrth.one/x/r16m08mn72rm-e54302f3?list=egern&neo=0
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
     hidden: true
 - smart:
     name: 副機場(JP)
-    policies:
-    - 副機場
-    flatten: true
+    policies: []
+    flatten: false
     filter: 日本
+    urls:
+    - https://7777699.xyz/api/v1/owo?OwO=0383ff2f085b21af3985fa80fd340bdd
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
     hidden: true
 - smart:
     name: №.１_主機場(US)
-    policies:
-    - №.１_主機場
+    policies: []
     flatten: true
     filter: 美国
+    urls:
+    - http://cdn2.xmrth.one/s/9dkc7icn1whs-1fce5ba3?list=egern
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     hidden: true
 - smart:
     name: №.２_主機場(US)
-    policies:
-    - №.２_主機場
+    policies: []
     flatten: true
     filter: 美国
+    urls:
+    - https://cdn2.xmrth.one/x/r16m08mn72rm-e54302f3?list=egern&neo=0
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     hidden: true
 - smart:
     name: 副機場(US)
-    policies:
-    - 副機場
-    flatten: true
+    policies: []
+    flatten: false
     filter: 美国
+    urls:
+    - https://7777699.xyz/api/v1/owo?OwO=0383ff2f085b21af3985fa80fd340bdd
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     hidden: true
 - smart:
@@ -304,34 +296,6 @@ policy_groups:
     - https://s-dywrwizazu.cn-shanghai.fcapp.run/okz/sub?token=2116038c67612b59720bea6872c43c02
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
-- auto_test:
-    name: №.１_主機場
-    policies: []
-    flatten: false
-    urls:
-    - http://cdn2.xmrth.one/s/9dkc7icn1whs-1fce5ba3?list=egern
-    interval: 600
-    latency_test_url: https://www.gstatic.com/generate_204
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Airport.png
-    hidden: false
-- auto_test:
-    name: №.２_主機場
-    policies: []
-    flatten: false
-    urls:
-    - https://cdn2.xmrth.one/x/r16m08mn72rm-e54302f3?list=egern&neo=0
-    latency_test_url: https://www.gstatic.com/generate_204
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Airport.png
-    hidden: false
-- auto_test:
-    name: 副機場
-    policies: []
-    flatten: false
-    urls:
-    - https://7777699.xyz/api/v1/owo?OwO=0383ff2f085b21af3985fa80fd340bdd
-    latency_test_url: https://www.gstatic.com/generate_204
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Airport.png
-    hidden: false
 - auto_test:
     name: 急救機場
     policies: []
@@ -578,5 +542,4 @@ modules:
 - url: https://github.com/chavyleung/scripts/raw/master/box/rewrite/boxjs.rewrite.surge.sgmodule
   enabled: true
 default_subscription_group: 國際互聯
-default_proxy_group: 國際互聯
 default_proxy_group: 國際互聯
