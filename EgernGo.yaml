@@ -2,14 +2,14 @@ auto_update:
   url: https://raw.githubusercontent.com/ConsHorGod/Egern/refs/heads/main/EgernGo.yaml
   interval: 86400
 ipv6: true
-vif_only: false
-close_connections_on_policy_change: false
+vif_only: true
+close_connections_on_policy_change: true
 hide_vpn_icon: false
 hijack_dns:
 - '*:53'
 geoip_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
 asn_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
-proxy_latency_test_url: http://www.gstatic.com/generate_204
+proxy_latency_test_url: https://www.gstatic.com/generate_204
 direct_latency_test_url: http://mirrors.aliyun.com/generate_204
 compat_route: false
 include_all_networks: true
@@ -32,7 +32,7 @@ dns:
     - system
     SSID轉發:
     - system
-    International:
+    國外加密:
     - https://cloudflare-dns.com/dns-query
     - https://dns.google/dns-query
     騰訊/阿里:
@@ -40,7 +40,7 @@ dns:
     - https://dns.alidns.com/dns-query
     騰訊:
     - https://doh.pub/dns-query
-    阿里:
+    阿里巴巴:
     - https://dns.alidns.com/dns-query
   forward:
   - domain:
@@ -60,6 +60,7 @@ dns:
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_DIRECT.list
       value: 騰訊/阿里
+      disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/ByteDance/ByteDance.list
       value: 抖音公共DNS
@@ -67,38 +68,46 @@ dns:
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/WeChat/WeChat.list
       value: 騰訊
+      disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Tencent/Tencent_All.list
       value: 騰訊
+      disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/AliPay/AliPay.list
-      value: 阿里
+      value: 阿里巴巴
+      disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Alibaba/Alibaba_All.list
-      value: 阿里
+      value: 阿里巴巴
+      disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/a13609y/egern-modules-hub/refs/heads/main/rules/china/china.yaml
       value: 騰訊/阿里
       disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/a13609y/egern-modules-hub/main/rulesets/foreign-domains/foreign-domains.yaml
-      value: International
+      value: 國外加密
       disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/China_ASN.list
       value: 騰訊/阿里
+      disabled: false
   - domain_suffix:
       match: cn
       value: 騰訊/阿里
+      disabled: false
   - domain_wildcard:
       match: '*-cn.*'
       value: 騰訊/阿里
+      disabled: false
   - domain_wildcard:
       match: '*_cn.*'
       value: 騰訊/阿里
+      disabled: false
   - domain_wildcard:
       match: '*'
-      value: International
+      value: 國外加密
   proxy_nameservers:
   - 騰訊/阿里
 bypass_tunnel_proxy:
@@ -141,20 +150,21 @@ real_ip_domains:
 - '*.weixin.qq.com'
 - '*.tenpay.com'
 policy_groups:
-- select:
+- fallback:
     name: 國際互聯
     policies:
     - №.１_主機場(HK)
-    - №.１_主機場(JP)
     - №.２_主機場(HK)
-    - №.２_主機場(JP)
     - 副機場(HK)
+    - №.１_主機場(JP)
+    - №.２_主機場(JP)
     - 副機場(JP)
     - 急救機場
     - 其它機場(HK)
     - 其它節點
     - DIRECT
     flatten: false
+    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
     hidden: false
 - fallback:
@@ -163,6 +173,7 @@ policy_groups:
     - 國際互聯
     - DIRECT
     flatten: false
+    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png
     hidden: false
 - select:
@@ -173,7 +184,7 @@ policy_groups:
     flatten: false
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Puzzle.png
     hidden: false
-- select:
+- fallback:
     name: 飛機電報
     policies:
     - №.１_主機場(HK)
@@ -181,62 +192,64 @@ policy_groups:
     - 副機場(HK)
     - 其它機場(HK)
     flatten: false
+    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram_X.png
     hidden: false
-- select:
+- fallback:
     name: 國際抖音
     policies:
     - №.１_主機場(JP)
-    - №.１_主機場(US)
     - №.２_主機場(JP)
-    - №.２_主機場(US)
     - 副機場(JP)
+    - №.１_主機場(US)
+    - №.２_主機場(US)
     - 副機場(US)
     flatten: false
+    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/TikTok.png
     hidden: false
-- select:
+- fallback:
     name: 人工智能
     policies:
     - №.１_主機場(JP)
-    - №.１_主機場(US)
     - №.２_主機場(JP)
-    - №.２_主機場(US)
     - 副機場(JP)
+    - №.１_主機場(US)
+    - №.２_主機場(US)
     - 副機場(US)
     flatten: false
+    latency_test_url: https://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bot.png
     hidden: false
 - smart:
     name: №.１_主機場(HK)
-    policies: []
+    policies:
+    - №.１_主機場
     flatten: true
     filter: 香港
-    urls:
-    - http://cdn2.xmrth.one/s/9dkc7icn1whs-1fce5ba3?list=egern
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
 - smart:
     name: №.２_主機場(HK)
-    policies: []
-    flatten: false
-    urls:
-    - https://cdn2.xmrth.one/x/r16m08mn72rm-e54302f3?list=egern&neo=0
+    policies:
+    - №.２_主機場
+    flatten: true
+    filter: 香港
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
 - smart:
     name: 副機場(HK)
-    policies: []
-    flatten: false
+    policies:
+    - 副機場
+    flatten: true
     filter: 香港
-    urls:
-    - https://7777699.xyz/api/v1/owo?OwO=0383ff2f085b21af3985fa80fd340bdd
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
 - smart:
     name: №.１_主機場(JP)
-    policies: []
-    flatten: false
+    policies:
+    - №.１_主機場
+    flatten: true
     filter: 日本
     urls:
     - http://cdn2.xmrth.one/s/9dkc7icn1whs-1fce5ba3?list=egern
@@ -244,47 +257,42 @@ policy_groups:
     hidden: true
 - smart:
     name: №.２_主機場(JP)
-    policies: []
-    flatten: false
+    policies:
+    - №.２_主機場
+    flatten: true
     filter: 日本
-    urls:
-    - https://cdn2.xmrth.one/x/r16m08mn72rm-e54302f3?list=egern&neo=0
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
     hidden: true
 - smart:
     name: 副機場(JP)
-    policies: []
-    flatten: false
+    policies:
+    - 副機場
+    flatten: true
     filter: 日本
-    urls:
-    - https://7777699.xyz/api/v1/owo?OwO=0383ff2f085b21af3985fa80fd340bdd
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
     hidden: true
 - smart:
     name: №.１_主機場(US)
-    policies: []
+    policies:
+    - №.１_主機場
     flatten: true
     filter: 美国
-    urls:
-    - http://cdn2.xmrth.one/s/9dkc7icn1whs-1fce5ba3?list=egern
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     hidden: true
 - smart:
     name: №.２_主機場(US)
-    policies: []
+    policies:
+    - №.２_主機場
     flatten: true
     filter: 美国
-    urls:
-    - https://cdn2.xmrth.one/x/r16m08mn72rm-e54302f3?list=egern&neo=0
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     hidden: true
 - smart:
     name: 副機場(US)
-    policies: []
-    flatten: false
+    policies:
+    - 副機場
+    flatten: true
     filter: 美国
-    urls:
-    - https://7777699.xyz/api/v1/owo?OwO=0383ff2f085b21af3985fa80fd340bdd
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     hidden: true
 - smart:
@@ -296,6 +304,34 @@ policy_groups:
     - https://s-dywrwizazu.cn-shanghai.fcapp.run/okz/sub?token=2116038c67612b59720bea6872c43c02
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
+- auto_test:
+    name: №.１_主機場
+    policies: []
+    flatten: false
+    urls:
+    - http://cdn2.xmrth.one/s/9dkc7icn1whs-1fce5ba3?list=egern
+    interval: 600
+    latency_test_url: https://www.gstatic.com/generate_204
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Airport.png
+    hidden: false
+- auto_test:
+    name: №.２_主機場
+    policies: []
+    flatten: false
+    urls:
+    - https://cdn2.xmrth.one/x/r16m08mn72rm-e54302f3?list=egern&neo=0
+    latency_test_url: https://www.gstatic.com/generate_204
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Airport.png
+    hidden: false
+- auto_test:
+    name: 副機場
+    policies: []
+    flatten: false
+    urls:
+    - https://7777699.xyz/api/v1/owo?OwO=0383ff2f085b21af3985fa80fd340bdd
+    latency_test_url: https://www.gstatic.com/generate_204
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Airport.png
+    hidden: false
 - auto_test:
     name: 急救機場
     policies: []
@@ -394,12 +430,7 @@ rules:
     name: FINAL
     policy: 國際互聯
 scriptings:
-- generic:
-    name: 今日黄金
-    script_url: https://raw.githubusercontent.com/jadkg/egern/refs/heads/main/今日黄金.js
-- generic:
-    name: 网络信息解锁
-    script_url: https://raw.githubusercontent.com/jadkg/egern/refs/heads/main/网络信息解锁.js
+
 mitm:
   ca_p12: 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
   ca_passphrase: egern
@@ -415,33 +446,8 @@ mitm:
     - '*apple*'
     - '*dropbox*'
 widgets:
-- name: 网络诊断雷达
-  script_name: 网络诊断雷达
-  env:
-    YS: '1'
-- name: 机场订阅
-  script_name: 机场订阅
-- name: 万年历
-  script_name: 万年历
-- name: 今日油价
-  script_name: 今日油价
-- name: 南方电网
-  script_name: 电网
-- name: 黄金K图
-  script_name: 黄金K图
-  env:
-    KLT: '101'
-- name: 多国汇率
-  script_name: 多国汇率
-- name: 每日一言
-  script_name: 每日一言
-  env:
-    TYPE: d
+
 modules:
-- name: EgernGo配置更新
-  url: https://raw.githubusercontent.com/ConsHorGod/Egern/refs/heads/main/EgernGo.yaml
-  update_interval: 7200
-  enabled: true
 - url: https://raw.githubusercontent.com/Tiomehsh/egern/main/widget/sub-widget.yaml
   enabled: true
 - url: https://raw.githubusercontent.com/a13609y/egern-modules-hub/main/rules/general-enhanced/general-enhanced.yaml
@@ -542,4 +548,5 @@ modules:
 - url: https://github.com/chavyleung/scripts/raw/master/box/rewrite/boxjs.rewrite.surge.sgmodule
   enabled: true
 default_subscription_group: 國際互聯
+default_proxy_group: 國際互聯
 default_proxy_group: 國際互聯
