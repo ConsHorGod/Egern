@@ -145,10 +145,10 @@ policy_groups:
     name: 國際互聯
     policies:
     - №.１_主機場(HK)
-    - №.２_主機場(HK)
-    - 副機場(HK)
     - №.１_主機場(JP)
+    - №.２_主機場(HK)
     - №.２_主機場(JP)
+    - 副機場(HK)
     - 副機場(JP)
     - 急救機場
     - 其它機場(HK)
@@ -176,7 +176,7 @@ policy_groups:
 - select:
     name: 飛機電報
     policies:
-    - №.１_№.１_主機場(HK)
+    - №.１_主機場(HK)
     - №.２_主機場(HK)
     - 副機場(HK)
     - 其它機場(HK)
@@ -187,10 +187,10 @@ policy_groups:
     name: 國際抖音
     policies:
     - №.１_主機場(JP)
-    - №.２_主機場(JP)
-    - 副機場(JP)
     - №.１_主機場(US)
+    - №.２_主機場(JP)
     - №.２_主機場(US)
+    - 副機場(JP)
     - 副機場(US)
     flatten: false
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/TikTok.png
@@ -199,9 +199,10 @@ policy_groups:
     name: 人工智能
     policies:
     - №.１_主機場(JP)
-    - №.２_主機場(JP)
-    - 副機場(JP)
     - №.１_主機場(US)
+    - №.２_主機場(JP)
+    - №.２_主機場(US)
+    - 副機場(JP)
     - 副機場(US)
     flatten: false
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bot.png
