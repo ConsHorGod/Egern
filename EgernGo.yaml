@@ -144,11 +144,11 @@ policy_groups:
 - select:
     name: 國際互聯
     policies:
-    - 主機場(HK)
-    - 主機場©(HK)
+    - №.１_主機場(HK)
+    - №.２_主機場(HK)
     - 副機場(HK)
-    - 主機場(JP)
-    - 主機場©(JP)
+    - №.１_主機場(JP)
+    - №.２_主機場(JP)
     - 副機場(JP)
     - 急救機場
     - 其它機場(HK)
@@ -176,8 +176,8 @@ policy_groups:
 - select:
     name: 飛機電報
     policies:
-    - 主機場(HK)
-    - 主機場©(HK)
+    - №.１_№.１_主機場(HK)
+    - №.２_主機場(HK)
     - 副機場(HK)
     - 其它機場(HK)
     flatten: false
@@ -186,11 +186,11 @@ policy_groups:
 - select:
     name: 國際抖音
     policies:
-    - 主機場(JP)
-    - 主機場©(JP)
+    - №.１_主機場(JP)
+    - №.２_主機場(JP)
     - 副機場(JP)
-    - 主機場(US)
-    - 主機場©(US)
+    - №.１_主機場(US)
+    - №.２_主機場(US)
     - 副機場(US)
     flatten: false
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/TikTok.png
@@ -198,16 +198,16 @@ policy_groups:
 - select:
     name: 人工智能
     policies:
-    - 主機場(JP)
-    - 主機場©(JP)
+    - №.１_主機場(JP)
+    - №.２_主機場(JP)
     - 副機場(JP)
-    - 主機場(US)
+    - №.１_主機場(US)
     - 副機場(US)
     flatten: false
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bot.png
     hidden: false
 - smart:
-    name: 主機場(HK)
+    name: №.１_主機場(HK)
     policies: []
     flatten: true
     filter: 香港
@@ -216,7 +216,7 @@ policy_groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
 - smart:
-    name: 主機場©(HK)
+    name: №.２_主機場(HK)
     policies: []
     flatten: false
     urls:
@@ -233,7 +233,7 @@ policy_groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: true
 - smart:
-    name: 主機場(JP)
+    name: №.１_主機場(JP)
     policies: []
     flatten: false
     filter: 日本
@@ -242,7 +242,7 @@ policy_groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
     hidden: true
 - smart:
-    name: 主機場©(JP)
+    name: №.２_主機場(JP)
     policies: []
     flatten: false
     filter: 日本
@@ -260,7 +260,7 @@ policy_groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
     hidden: true
 - smart:
-    name: 主機場(US)
+    name: №.１_主機場(US)
     policies: []
     flatten: true
     filter: 美国
@@ -269,7 +269,7 @@ policy_groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     hidden: true
 - smart:
-    name: 主機場©(US)
+    name: №.２_主機場(US)
     policies: []
     flatten: true
     filter: 美国
