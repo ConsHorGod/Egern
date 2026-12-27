@@ -2,7 +2,7 @@ auto_update:
   url: https://raw.githubusercontent.com/ConsHorGod/Egern/refs/heads/main/EgernGo.yaml
   interval: 86400
 ipv6: true
-vif_only: false
+vif_only: true
 close_connections_on_policy_change: false
 hide_vpn_icon: false
 hijack_dns:
@@ -32,15 +32,15 @@ dns:
     - system
     SSID轉發:
     - system
-    International:
+    國外DNS加密:
     - https://cloudflare-dns.com/dns-query
     - https://dns.google/dns-query
-    騰訊/阿里:
+    阿里騰訊加密:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
-    騰訊:
+    騰訊加密:
     - https://doh.pub/dns-query
-    阿里:
+    阿里加密:
     - https://dns.alidns.com/dns-query
   forward:
   - domain:
@@ -59,48 +59,48 @@ dns:
       value: system
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_DIRECT.list
-      value: 騰訊/阿里
+      value: 阿里騰訊加密
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/ByteDance/ByteDance.list
       value: 抖音公共DNS
       disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/WeChat/WeChat.list
-      value: 騰訊
+      value: 騰訊加密
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Tencent/Tencent_All.list
-      value: 騰訊
+      value: 騰訊加密
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/AliPay/AliPay.list
-      value: 阿里
+      value: 阿里加密
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Alibaba/Alibaba_All.list
-      value: 阿里
+      value: 阿里加密
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/a13609y/egern-modules-hub/refs/heads/main/rules/china/china.yaml
-      value: 騰訊/阿里
+      value: 阿里騰訊加密
       disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/a13609y/egern-modules-hub/main/rulesets/foreign-domains/foreign-domains.yaml
-      value: International
+      value: 國外DNS加密
       disabled: false
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/China_ASN.list
-      value: 騰訊/阿里
+      value: 阿里騰訊加密
   - domain_suffix:
       match: cn
-      value: 騰訊/阿里
+      value: 阿里騰訊加密
   - domain_wildcard:
       match: '*-cn.*'
-      value: 騰訊/阿里
+      value: 阿里騰訊加密
   - domain_wildcard:
       match: '*_cn.*'
-      value: 騰訊/阿里
+      value: 阿里騰訊加密
   - domain_wildcard:
       match: '*'
-      value: International
+      value: 國外DNS加密
   proxy_nameservers:
-  - 騰訊/阿里
+  - 阿里騰訊加密
 bypass_tunnel_proxy:
 - abchina.com.cn
 - '*.gov.cn'
@@ -141,14 +141,14 @@ real_ip_domains:
 - '*.weixin.qq.com'
 - '*.tenpay.com'
 policy_groups:
-- select:
+- fallback:
     name: 國際互聯
     policies:
     - №.１_主機場(HK)
-    - №.１_主機場(JP)
     - №.２_主機場(HK)
-    - №.２_主機場(JP)
     - 副機場(HK)
+    - №.１_主機場(JP)
+    - №.２_主機場(JP)
     - 副機場(JP)
     - 急救機場
     - 其它機場(HK)
@@ -187,10 +187,10 @@ policy_groups:
     name: 國際抖音
     policies:
     - №.１_主機場(JP)
-    - №.１_主機場(US)
     - №.２_主機場(JP)
-    - №.２_主機場(US)
     - 副機場(JP)
+    - №.１_主機場(US)
+    - №.２_主機場(US)
     - 副機場(US)
     flatten: false
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/TikTok.png
@@ -199,10 +199,10 @@ policy_groups:
     name: 人工智能
     policies:
     - №.１_主機場(JP)
-    - №.１_主機場(US)
     - №.２_主機場(JP)
-    - №.２_主機場(US)
     - 副機場(JP)
+    - №.１_主機場(US)
+    - №.２_主機場(US)
     - 副機場(US)
     flatten: false
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bot.png
@@ -415,33 +415,8 @@ mitm:
     - '*apple*'
     - '*dropbox*'
 widgets:
-- name: 网络诊断雷达
-  script_name: 网络诊断雷达
-  env:
-    YS: '1'
-- name: 机场订阅
-  script_name: 机场订阅
-- name: 万年历
-  script_name: 万年历
-- name: 今日油价
-  script_name: 今日油价
-- name: 南方电网
-  script_name: 电网
-- name: 黄金K图
-  script_name: 黄金K图
-  env:
-    KLT: '101'
-- name: 多国汇率
-  script_name: 多国汇率
-- name: 每日一言
-  script_name: 每日一言
-  env:
-    TYPE: d
+
 modules:
-- name: EgernGo配置更新
-  url: https://raw.githubusercontent.com/ConsHorGod/Egern/refs/heads/main/EgernGo.yaml
-  enabled: true
-  update_interval: 7200
 - url: https://raw.githubusercontent.com/Tiomehsh/egern/main/widget/sub-widget.yaml
   enabled: true
 - url: https://raw.githubusercontent.com/a13609y/egern-modules-hub/main/rules/general-enhanced/general-enhanced.yaml
