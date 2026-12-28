@@ -376,12 +376,6 @@ rules:
     match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Apple/Apple_All.list
     policy: DIRECT
     disabled: false
-- geoip:
-    name: GeoIP-CN
-    match: CN
-    policy: DIRECT
-    no_resolve: true
-    disabled: false
 - rule_set:
     name: MY_DIRECT
     match: https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_DIRECT.list
